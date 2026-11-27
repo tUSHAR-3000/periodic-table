@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b1a">
+<title>Interactive Periodic Table</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="landing">
+<div class="orbs"></div>
+<div id="float" aria-hidden="true"></div>
+<div class="hero">
+<p class="kicker">AKTU Innovation and Thinking Lab</p>
+<h1>Interactive <span>Periodic Table</span></h1>
+<p class="sub">Explore all 118 elements, watch their atoms come alive, and test your chemistry knowledge.</p>
+<div id="mini" aria-hidden="true"></div>
+<button id="go">Start exploring →</button>
+</div>
+</section>
+<main id="app" hidden>
+<div class="wrap">
+<header>
+<div>
+<h1>Interactive Periodic Table</h1>
+<p>Tap any element to see its details. Filter by group, search, or test yourself with the quiz.</p>
+</div>
+<div class="tools">
+<input id="q" type="search" placeholder="Search name, symbol or number" aria-label="Search elements">
+<button id="home">Home</button>
+<button id="quiz">Start quiz</button>
+<button id="theme">Dark / light</button>
+</div>
+</header>
+<div class="legend" id="legend"></div>
+<div id="quizbar" aria-live="polite"></div>
+<p class="swipe">Swipe sideways to see the whole table →</p>
+<div class="scroll"><div id="table"></div></div>
+<section id="detail" aria-live="polite">
+<div id="big"></div>
+<div><h2 id="dname"></h2><dl id="dl"></dl></div>
+</section>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
