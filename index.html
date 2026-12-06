@@ -2,47 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070b1a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interactive Periodic Table</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("pttheme")||"light"}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<section id="landing">
-<div class="orbs"></div>
-<div id="float" aria-hidden="true"></div>
-<div class="hero">
-<p class="kicker">AKTU Innovation and Thinking Lab</p>
-<h1>Interactive <span>Periodic Table</span></h1>
-<p class="sub">Explore all 118 elements, watch their atoms come alive, and test your chemistry knowledge.</p>
-<div id="mini" aria-hidden="true"></div>
-<button id="go">Start exploring →</button>
+<div id="hero" role="dialog" aria-label="Welcome">
+  <button class="themebtn" style="position:absolute;top:16px;right:16px;z-index:3" aria-label="Switch colour theme"></button>
+  <div class="hc">
+    <div class="scene"><div class="atom3d"><div class="spin"><div class="nuc"></div>
+      <div class="orb o1"><i style="--s:3s"><b></b></i></div><div class="orb o2"><i style="--s:4.2s"><b></b></i></div><div class="orb o3"><i style="--s:5.5s"><b></b></i></div></div></div></div>
+    <p class="hs" style="margin-bottom:6px">AKTU Innovation and Thinking Lab</p>
+    <h2 class="ht">Interactive Periodic Table</h2>
+    <p class="hs">Explore all 118 elements, watch their atoms come alive, and test your chemistry knowledge.</p>
+    <div class="pills"><span>118 elements</span><span>3D atoms and molecules</span><span>Quiz and flashcards</span></div>
+    <button class="go" id="start">Start exploring</button>
+  </div>
 </div>
-</section>
-<main id="app" hidden>
-<div class="wrap">
 <header>
-<div>
-<h1>Interactive Periodic Table</h1>
-<p>Tap any element to see its details. Filter by group, search, or test yourself with the quiz.</p>
-</div>
-<div class="tools">
-<input id="q" type="search" placeholder="Search name, symbol or number" aria-label="Search elements">
-<button id="home">Home</button>
-<button id="quiz">Start quiz</button>
-<button id="theme">Dark / light</button>
-</div>
+  <div><h1>Interactive Periodic Table</h1><div class="lab">AKTU Innovation and Thinking Lab</div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><nav role="tablist"><button role="tab" data-v="table" aria-selected="true">Table</button><button role="tab" data-v="quiz" aria-selected="false">Quiz</button><button role="tab" data-v="cards" aria-selected="false">Flashcards</button><button role="tab" data-v="mol" aria-selected="false">3D View</button></nav><button class="themebtn" aria-label="Switch colour theme"></button></div>
 </header>
-<div class="legend" id="legend"></div>
-<div id="quizbar" aria-live="polite"></div>
-<p class="swipe">Swipe sideways to see the whole table →</p>
-<div class="scroll"><div id="table"></div></div>
-<section id="detail" aria-live="polite">
-<div id="big"></div>
-<div><h2 id="dname"></h2><dl id="dl"></dl></div>
+<main>
+<section id="table">
+  <div class="daily" id="daily"></div>
+  <div class="bar"><input id="q" type="search" placeholder="Search by name, symbol or number" aria-label="Search elements"><div id="chips" class="bar" style="margin:0"></div></div>
+  <div class="wrap">
+    <div class="scroll"><div id="grid"></div></div>
+    <aside class="side" id="side" aria-live="polite"></aside>
+  </div>
 </section>
-</div>
+<section id="quiz" hidden></section>
+<section id="cards" hidden></section>
+<section id="mol" hidden></section>
 </main>
 <script src="script.js"></script>
 </body>
