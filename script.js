@@ -1,114 +1,234 @@
-const RAW="H Hydrogen 1.008|He Helium 4.0026|Li Lithium 6.94|Be Beryllium 9.0122|B Boron 10.81|C Carbon 12.011|N Nitrogen 14.007|O Oxygen 15.999|F Fluorine 18.998|Ne Neon 20.180|Na Sodium 22.990|Mg Magnesium 24.305|Al Aluminium 26.982|Si Silicon 28.085|P Phosphorus 30.974|S Sulfur 32.06|Cl Chlorine 35.45|Ar Argon 39.95|K Potassium 39.098|Ca Calcium 40.078|Sc Scandium 44.956|Ti Titanium 47.867|V Vanadium 50.942|Cr Chromium 51.996|Mn Manganese 54.938|Fe Iron 55.845|Co Cobalt 58.933|Ni Nickel 58.693|Cu Copper 63.546|Zn Zinc 65.38|Ga Gallium 69.723|Ge Germanium 72.630|As Arsenic 74.922|Se Selenium 78.971|Br Bromine 79.904|Kr Krypton 83.798|Rb Rubidium 85.468|Sr Strontium 87.62|Y Yttrium 88.906|Zr Zirconium 91.224|Nb Niobium 92.906|Mo Molybdenum 95.95|Tc Technetium 98|Ru Ruthenium 101.07|Rh Rhodium 102.91|Pd Palladium 106.42|Ag Silver 107.87|Cd Cadmium 112.41|In Indium 114.82|Sn Tin 118.71|Sb Antimony 121.76|Te Tellurium 127.60|I Iodine 126.90|Xe Xenon 131.29|Cs Caesium 132.91|Ba Barium 137.33|La Lanthanum 138.91|Ce Cerium 140.12|Pr Praseodymium 140.91|Nd Neodymium 144.24|Pm Promethium 145|Sm Samarium 150.36|Eu Europium 151.96|Gd Gadolinium 157.25|Tb Terbium 158.93|Dy Dysprosium 162.50|Ho Holmium 164.93|Er Erbium 167.26|Tm Thulium 168.93|Yb Ytterbium 173.05|Lu Lutetium 174.97|Hf Hafnium 178.49|Ta Tantalum 180.95|W Tungsten 183.84|Re Rhenium 186.21|Os Osmium 190.23|Ir Iridium 192.22|Pt Platinum 195.08|Au Gold 196.97|Hg Mercury 200.59|Tl Thallium 204.38|Pb Lead 207.2|Bi Bismuth 208.98|Po Polonium 209|At Astatine 210|Rn Radon 222|Fr Francium 223|Ra Radium 226|Ac Actinium 227|Th Thorium 232.04|Pa Protactinium 231.04|U Uranium 238.03|Np Neptunium 237|Pu Plutonium 244|Am Americium 243|Cm Curium 247|Bk Berkelium 247|Cf Californium 251|Es Einsteinium 252|Fm Fermium 257|Md Mendelevium 258|No Nobelium 259|Lr Lawrencium 266|Rf Rutherfordium 267|Db Dubnium 268|Sg Seaborgium 269|Bh Bohrium 270|Hs Hassium 277|Mt Meitnerium 278|Ds Darmstadtium 281|Rg Roentgenium 282|Cn Copernicium 285|Nh Nihonium 286|Fl Flerovium 289|Mc Moscovium 290|Lv Livermorium 293|Ts Tennessine 294|Og Oganesson 294";
-const CATS={alkali:"Alkali metals",alkaline:"Alkaline earth metals",transition:"Transition metals",post:"Post-transition metals",metalloid:"Metalloids",nonmetal:"Reactive nonmetals",halogen:"Halogens",noble:"Noble gases",lanthanide:"Lanthanides",actinide:"Actinides"};
-const inSet=(z,a)=>a.includes(z);
+const S="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ");
+const N="Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon Caesium Barium Lanthanum Cerium Praseodymium Neodymium Promethium Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutetium Hafnium Tantalum Tungsten Rhenium Osmium Iridium Platinum Gold Mercury Thallium Lead Bismuth Polonium Astatine Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium Plutonium Americium Curium Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium Dubnium Seaborgium Bohrium Hassium Meitnerium Darmstadtium Roentgenium Copernicium Nihonium Flerovium Moscovium Livermorium Tennessine Oganesson".split(" ");
+const M=[1.008,4.003,6.94,9.012,10.81,12.011,14.007,15.999,18.998,20.18,22.99,24.305,26.982,28.085,30.974,32.06,35.45,39.948,39.098,40.078,44.956,47.867,50.942,51.996,54.938,55.845,58.933,58.693,63.546,65.38,69.723,72.63,74.922,78.971,79.904,83.798,85.468,87.62,88.906,91.224,92.906,95.95,98,101.07,102.91,106.42,107.87,112.41,114.82,118.71,121.76,127.6,126.9,131.29,132.91,137.33,138.91,140.12,140.91,144.24,145,150.36,151.96,157.25,158.93,162.5,164.93,167.26,168.93,173.05,174.97,178.49,180.95,183.84,186.21,190.23,192.22,195.08,196.97,200.59,204.38,207.2,208.98,209,210,222,223,226,227,232.04,231.04,238.03,237,244,243,247,247,251,252,257,258,259,266,267,268,269,270,277,278,281,282,285,286,289,290,293,294,294];
+const CATS={alkali:"Alkali metal",alkaline:"Alkaline earth metal",transition:"Transition metal",post:"Post-transition metal",metalloid:"Metalloid",nonmetal:"Nonmetal",halogen:"Halogen",noble:"Noble gas",lanthanide:"Lanthanide",actinide:"Actinide"};
+const inn=(z,a)=>a.includes(z);
 function cat(z){
- if(inSet(z,[3,11,19,37,55,87]))return"alkali";
- if(inSet(z,[4,12,20,38,56,88]))return"alkaline";
- if(inSet(z,[2,10,18,36,54,86,118]))return"noble";
- if(inSet(z,[9,17,35,53,85,117]))return"halogen";
- if(inSet(z,[5,14,32,33,51,52]))return"metalloid";
- if(inSet(z,[1,6,7,8,15,16,34]))return"nonmetal";
- if(z>=57&&z<=71)return"lanthanide";
- if(z>=89&&z<=103)return"actinide";
- if(inSet(z,[13,31,49,50,81,82,83,84,113,114,115,116]))return"post";
- return"transition";
+  if(inn(z,[3,11,19,37,55,87]))return"alkali";
+  if(inn(z,[4,12,20,38,56,88]))return"alkaline";
+  if(inn(z,[2,10,18,36,54,86,118]))return"noble";
+  if(inn(z,[9,17,35,53,85,117]))return"halogen";
+  if(inn(z,[5,14,32,33,51,52]))return"metalloid";
+  if(inn(z,[1,6,7,8,15,16,34]))return"nonmetal";
+  if(z>=57&&z<=71)return"lanthanide";
+  if(z>=89&&z<=103)return"actinide";
+  if(inn(z,[13,31,49,50,81,82,83,84,113,114,115,116]))return"post";
+  return"transition";
 }
 function pos(z){
- if(z==1)return[1,1,0];if(z==2)return[1,18,0];
- const p=z<=10?2:z<=18?3:z<=36?4:z<=54?5:z<=86?6:7;
- const i=z-[0,0,3,11,19,37,55,87][p];
- if(p<4)return[p,i<2?i+1:i+11,p];
- if(p<6)return[p,i+1,p];
- if(i<2)return[p,i+1,p];
- if(i<=16)return[p==6?9:10,i+1,p];
- return[p,i-13,p];
+  if(z==1)return[1,1];if(z==2)return[1,18];
+  if(z<=4)return[2,z-2];if(z<=10)return[2,z+8];
+  if(z<=12)return[3,z-10];if(z<=18)return[3,z];
+  if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];
+  if(z<=56)return[6,z-54];if(z<=71)return[9,z-54];
+  if(z<=86)return[6,z-68];if(z<=88)return[7,z-86];
+  if(z<=103)return[10,z-86];return[7,z-100];
 }
-function state(z){return inSet(z,[35,80])?"Liquid":inSet(z,[1,2,7,8,9,10,17,18,36,54,86])?"Gas":z==118?"Gas (predicted)":z>=104||inSet(z,[85,87,61,43])&&false?"Unknown":"Solid"}
-const els=RAW.split("|").map((r,k)=>{const[s,n,m]=r.split(" ");const z=k+1;const[row,col,per]=pos(z);
- const f=row>=9;const block=f?"f":z==2?"s":col<=2?"s":col>=13?"p":"d";
- return{z,s,n,m,c:cat(z),row,col,per,block,group:f?"n/a (f-block)":col};});
-const T=document.getElementById("table");
-const btns={};
-els.forEach(e=>{
- const b=document.createElement("button");b.className="el";b.style.setProperty("--c",`var(--${e.c})`);
- b.style.gridRow=e.row;b.style.gridColumn=e.col;
- b.innerHTML=`<span class="n">${e.z}</span><span class="s">${e.s}</span><span class="m">${e.n}</span>`;
- b.setAttribute("aria-label",`${e.n}, atomic number ${e.z}`);
- b.onclick=()=>{pick(e);if(!qz&&matchMedia("(max-width:900px)").matches)document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"nearest"});};T.appendChild(b);btns[e.z]=b;});
-[[6,"57–71","lanthanide"],[7,"89–103","actinide"]].forEach(([r,t,c])=>{
- const d=document.createElement("div");d.className="ph";d.textContent=t;d.style.gridRow=r;d.style.gridColumn=3;d.style.background=`var(--${c})`;T.appendChild(d);});
-let sel=null,filter=null,qz=null,score=0,asked=0;
-function pick(e){
- if(qz){answer(e);return}
- if(sel)btns[sel.z].classList.remove("sel");sel=e;btns[e.z].classList.add("sel");
- const big=document.getElementById("big");big.style.setProperty("--c",`var(--${e.c})`);
- big.innerHTML=`<span class="n">${e.z}</span><span class="s">${e.s}</span><span class="m">${e.m}</span>`;
- document.getElementById("dname").textContent=e.n;
- const rows=[["Atomic number",e.z],["Atomic mass",e.m+" u"],["Category",CATS[e.c]],["Group",e.group],["Period",e.per],["Block",e.block+"-block"],["State at room temperature",state(e.z)]];
- document.getElementById("dl").innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
- drawAtom(e);
-}
-function apply(){
- const q=document.getElementById("q").value.trim().toLowerCase();
- els.forEach(e=>{
-  const mq=!q||e.n.toLowerCase().includes(q)||e.s.toLowerCase()==q||String(e.z)==q;
-  btns[e.z].classList.toggle("dim",!(mq&&(!filter||e.c==filter)));});
-}
-document.getElementById("q").oninput=apply;
-const L=document.getElementById("legend");
-Object.entries(CATS).forEach(([k,v])=>{
- const b=document.createElement("button");b.setAttribute("aria-pressed","false");
- b.innerHTML=`<i style="background:var(--${k})"></i>${v}`;
- b.onclick=()=>{filter=filter==k?null:k;[...L.children].forEach(x=>x.setAttribute("aria-pressed","false"));if(filter)b.setAttribute("aria-pressed","true");apply();};
- L.appendChild(b);});
-const QB=document.getElementById("quizbar");
-function ask(){qz=els[Math.floor(Math.random()*118)];QB.innerHTML=`<b>Quiz:</b> find <b>${qz.n}</b> &nbsp; Score ${score}/${asked}`;}
-function answer(e){
- asked++;const ok=e.z==qz.z;if(ok)score++;
- const b=btns[e.z];b.classList.add(ok?"ok":"bad");
- if(!ok)btns[qz.z].classList.add("ok");
- const prev=[b,btns[qz.z]];setTimeout(()=>{prev.forEach(x=>x.classList.remove("ok","bad"));ask();},900);
- qz={z:-1};
-}
-document.getElementById("quiz").onclick=function(){
- if(qz){qz=null;QB.style.display="none";this.textContent="Start quiz";return}
- score=0;asked=0;QB.style.display="block";this.textContent="Stop quiz";ask();};
-document.getElementById("theme").onclick=()=>{
- const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;
- r.dataset.theme=dark?"light":"dark";};
-const EX={24:[2,8,13,1],29:[2,8,18,1],41:[2,8,18,12,1],42:[2,8,18,13,1],44:[2,8,18,15,1],45:[2,8,18,16,1],46:[2,8,18,18],47:[2,8,18,18,1],57:[2,8,18,18,9,2],58:[2,8,18,19,9,2],64:[2,8,18,25,9,2],78:[2,8,18,32,17,1],79:[2,8,18,32,18,1],89:[2,8,18,32,18,9,2],90:[2,8,18,32,18,10,2],91:[2,8,18,32,20,9,2],92:[2,8,18,32,21,9,2],93:[2,8,18,32,22,9,2],96:[2,8,18,32,25,9,2],103:[2,8,18,32,32,8,3]};
-const ORDER=[[1,0],[2,0],[2,1],[3,0],[3,1],[4,0],[3,2],[4,1],[5,0],[4,2],[5,1],[6,0],[4,3],[5,2],[6,1],[7,0],[5,3],[6,2],[7,1]];
-function shells(z){
- if(EX[z])return EX[z];
- let r=z;const sh=[];
- for(const[n,l]of ORDER){if(r<=0)break;const t=Math.min(2*(2*l+1),r);sh[n-1]=(sh[n-1]||0)+t;r-=t;}
- return sh;
-}
-const A=document.createElement("div");A.id="atom";
-document.getElementById("detail").appendChild(A);
-function drawAtom(e){
- const sh=shells(e.z),n=sh.length,R=n>1?34:60,step=n>1?Math.min(32,(132-34)/(n-1)):0;
- let g="";
- sh.forEach((c,i)=>{
-  const r=R+i*step;
-  g+=`<circle cx="150" cy="150" r="${r}" fill="none" stroke="var(--line)" stroke-width="1"/>`;
-  let d="";
-  for(let k=0;k<c;k++){const a=2*Math.PI*k/c;d+=`<circle cx="${(150+r*Math.cos(a)).toFixed(1)}" cy="${(150+r*Math.sin(a)).toFixed(1)}" r="3.4" fill="var(--accent)"/>`;}
-  g+=`<g class="ring${i%2?" rev":""}" style="animation-duration:${6+i*3}s">${d}</g>`;
- });
- const svg=`<svg viewBox="0 0 300 300" role="img" aria-label="Bohr model of ${e.n}">${g}<circle cx="150" cy="150" r="17" fill="var(--${e.c})" stroke="var(--text)" stroke-width="1.5"/><text x="150" y="155" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text)">${e.s}</text></svg>`;
- const N=Math.max(0,Math.round(parseFloat(e.m))-e.z),K="KLMNOPQ";
- A.innerHTML=svg+`<div><h3>Atomic structure of ${e.n}</h3><p>Protons: <b>${e.z}</b> &nbsp; Electrons: <b>${e.z}</b> &nbsp; Neutrons: <b>≈${N}</b></p><div class="shells">${sh.map((c,i)=>`<span>${K[i]} shell: ${c}</span>`).join("")}</div><p class="note">Simplified Bohr model. Real electrons occupy orbitals, not circular paths. Configurations for the heaviest elements are predicted.</p></div>`;
-}
-pick(els[25]);
+const ORD=[[1,0],[2,0],[2,1],[3,0],[3,1],[4,0],[3,2],[4,1],[5,0],[4,2],[5,1],[6,0],[4,3],[5,2],[6,1],[7,0],[5,3],[6,2],[7,1]];
+function config(z){let left=z,out=[],sh={};
+  for(const[n,l]of ORD){if(!left)break;const e=Math.min(left,2*(2*l+1));left-=e;out.push(n+"spdf"[l]+"<sup>"+e+"</sup>");sh[n]=(sh[n]||0)+e}
+  return{html:out.join(" "),shells:Object.keys(sh).map(k=>sh[k])}}
+const E=S.map((s,i)=>({z:i+1,s,n:N[i],m:M[i],c:cat(i+1)}));
+const $=(q,r=document)=>r.querySelector(q);
+let favs=[];try{favs=JSON.parse(localStorage.getItem("ptfav")||"[]")}catch(e){}
+const saveFav=()=>{try{localStorage.setItem("ptfav",JSON.stringify(favs))}catch(e){}};
 
-document.documentElement.dataset.theme="dark";
-const NEON={alkali:"#ff6b6b",alkaline:"#ffa94d",transition:"#4dabf7",post:"#51cf66",metalloid:"#b197fc",nonmetal:"#ffe066",halogen:"#f783ac",noble:"#3bc9db",lanthanide:"#748ffc",actinide:"#e599f7"};
-const mini=document.getElementById("mini");
-els.forEach(e=>{const i=document.createElement("i");i.style.gridRow=e.row;i.style.gridColumn=e.col;i.style.setProperty("--cc",NEON[e.c]);i.style.setProperty("--d",(e.col+e.row)*0.12+"s");mini.appendChild(i);});
-const fl=document.getElementById("float");
-["H","He","C","N","O","Fe","Au","Na","Cl","Ag","U","Ne","Si","Cu","Zn","K","Ca","Hg"].forEach(s=>{const d=document.createElement("span");d.textContent=s;d.style.left=Math.random()*92+"%";d.style.top=Math.random()*88+"%";d.style.fontSize=1.6+Math.random()*2.6+"rem";d.style.animationDelay=-Math.random()*12+"s";d.style.animationDuration=10+Math.random()*10+"s";fl.appendChild(d);});
-const land=document.getElementById("landing"),app=document.getElementById("app");
-Object.values(btns).forEach((b,i)=>b.style.setProperty("--i",i));
-document.getElementById("go").onclick=()=>{land.classList.add("leave");app.hidden=false;T.classList.remove("show");void T.offsetWidth;T.classList.add("show");setTimeout(()=>{land.hidden=true},600);window.scrollTo(0,0);};
-document.getElementById("home").onclick=()=>{land.hidden=false;void land.offsetWidth;land.classList.remove("leave");};
+/* ---------- Table ---------- */
+let sel=E[0],filter=null,favOnly=false,raf;
+const grid=$("#grid");
+E.forEach(e=>{const[r,c]=pos(e.z);const b=document.createElement("button");b.className="t";b.dataset.z=e.z;
+  b.style.cssText=`grid-row:${r};grid-column:${c};--c:var(--${e.c})`;
+  b.innerHTML=`<small>${e.z}</small><strong>${e.s}</strong><span>${e.n}</span>`;
+  b.setAttribute("aria-label",`${e.n}, atomic number ${e.z}`);grid.append(b)});
+grid.onclick=ev=>{const t=ev.target.closest(".t");if(t)show(E[t.dataset.z-1])};
+function refresh(){
+  const q=$("#q").value.trim().toLowerCase();
+  grid.querySelectorAll(".t").forEach(t=>{const e=E[t.dataset.z-1];
+    const ok=(!q||e.n.toLowerCase().includes(q)||e.s.toLowerCase()==q||String(e.z)==q)&&(!filter||e.c==filter)&&(!favOnly||favs.includes(e.z));
+    t.classList.toggle("dim",!ok);t.classList.toggle("fav",favs.includes(e.z));t.classList.toggle("sel",e===sel)})}
+$("#q").oninput=refresh;
+const chips=$("#chips");
+Object.entries(CATS).forEach(([k,v])=>{const b=document.createElement("button");b.className="chip";b.style.setProperty("--c",`var(--${k})`);
+  b.innerHTML=`<i></i>${v}`;b.setAttribute("aria-pressed","false");
+  b.onclick=()=>{filter=filter==k?null:k;chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b&&filter?"true":"false"));refresh()};chips.append(b)});
+const fb=document.createElement("button");fb.className="chip";fb.style.setProperty("--c","#fbbf24");fb.innerHTML="<i></i>Favourites";fb.setAttribute("aria-pressed","false");
+fb.onclick=()=>{favOnly=!favOnly;fb.setAttribute("aria-pressed",favOnly);refresh()};chips.append(fb);
+
+function show(e){sel=e;const cf=config(e.z);
+  $("#side").innerHTML=`<canvas id="atom" width="520" height="520" role="img" aria-label="Animated model of a ${e.n} atom"></canvas>
+  <h2>${e.n} <span style="color:var(--${e.c})">${e.s}</span></h2>
+  <dl><dt>Atomic number</dt><dd>${e.z}</dd><dt>Atomic mass</dt><dd>${e.m}</dd><dt>Category</dt><dd>${CATS[e.c]}</dd>
+  <dt>Electrons per shell</dt><dd>${cf.shells.join(", ")}</dd><dt>Configuration</dt><dd>${cf.html}</dd></dl>
+  <div class="lab" style="margin-bottom:10px">Configurations follow the standard filling order, so a few elements differ in practice.</div>
+  <button class="btn ${favs.includes(e.z)?"":"ghost"}" id="fav">${favs.includes(e.z)?"Saved to favourites":"Save to favourites"}</button>
+  <button class="btn ghost" id="v3" style="margin-left:6px">View in 3D</button>`;
+  $("#v3").onclick=()=>{ei=e.z-1;mode3="el";go("mol")};
+  $("#fav").onclick=()=>{favs=favs.includes(e.z)?favs.filter(x=>x!=e.z):[...favs,e.z];saveFav();show(e)};
+  refresh();atom(cf.shells,e.z)}
+function atom(shells,z){cancelAnimationFrame(raf);const cv=$("#atom"),x=cv.getContext("2d"),C=260;
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches;let t=0;
+  (function f(){x.clearRect(0,0,520,520);
+    const g=x.createRadialGradient(C,C,2,C,C,26);g.addColorStop(0,"#fde68a");g.addColorStop(1,"#f59e0b");
+    x.fillStyle=g;x.beginPath();x.arc(C,C,22,0,7);x.fill();
+    x.fillStyle="#04121f";x.font="bold 18px sans-serif";x.textAlign="center";x.fillText(z,C,C+6);
+    shells.forEach((n,i)=>{const r=55+i*(190/Math.max(shells.length,3.2));
+      x.strokeStyle=(dk()?"#3b4a7a":"#9fb3d6");x.lineWidth=1;x.beginPath();x.arc(C,C,r,0,7);x.stroke();
+      for(let k=0;k<n;k++){const a=t*(1.1/(i+1))+k*6.2832/n;
+        x.fillStyle="#38bdf8";x.beginPath();x.arc(C+r*Math.cos(a),C+r*Math.sin(a),5,0,7);x.fill()}});
+    t+=.02;if(!still)raf=requestAnimationFrame(f)})()}
+const dz=Math.floor(Date.now()/864e5)%118,d=E[dz];
+$("#daily").innerHTML=`<b style="color:var(--${d.c})">${d.s}</b><div><div>Element of the day: <b style="font:600 1rem inherit">${d.n}</b></div><div class="lab">Atomic number ${d.z}, ${CATS[d.c].toLowerCase()}</div></div><button class="btn ghost" style="margin-left:auto" id="dbtn">Open</button>`;
+$("#dbtn").onclick=()=>{show(d);$("#side").scrollIntoView({behavior:"smooth",block:"nearest"})};
+show(E[0]);
+
+/* ---------- Tabs ---------- */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x==b));
+  ["table","quiz","cards","mol"].forEach(v=>$("#"+v).hidden=v!=b.dataset.v);
+  clearInterval(timer);cancelAnimationFrame(raf2);if(b.dataset.v=="quiz")quizHome();if(b.dataset.v=="cards")cardsInit();if(b.dataset.v=="mol")molHome()});
+
+/* ---------- Quiz ---------- */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(p=>p[1]);
+let timer,qs,qi,score,streak,mode,left;const TIME=15;
+const getBoard=()=>{try{return JSON.parse(localStorage.getItem("ptboard")||"[]")}catch(e){return[]}};
+function quizHome(){const bd=getBoard();
+  $("#quiz").innerHTML=`<div class="card"><h2 style="margin-top:0">Test your chemistry</h2><p class="lab">10 questions, 15 seconds each. Faster answers score more.</p>
+  <label>Question type <select id="mode" style="background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:4px 8px"><option value="sym">Symbol to name</option><option value="name">Name to symbol</option><option value="num">Atomic number to name</option></select></label>
+  <p><button class="btn" id="go">Start quiz</button></p><h3>Leaderboard</h3>
+  ${bd.length?"<ol>"+bd.map(r=>`<li>${r.name}: ${r.score} points</li>`).join("")+"</ol>":'<p class="lab">No scores yet. Be the first on the board.</p>'}</div>`;
+  $("#go").onclick=()=>{mode=$("#mode").value;qs=shuffle(E).slice(0,10);qi=0;score=0;streak=0;ask()}}
+function ask(){clearInterval(timer);if(qi>=10)return end();const e=qs[qi];
+  const names=mode=="name"?"s":"n";const wrong=shuffle(E.filter(x=>x!==e)).slice(0,3);const op=shuffle([e,...wrong]);
+  const prompt=mode=="sym"?e.s:mode=="name"?e.n:e.z;left=TIME;
+  $("#quiz").innerHTML=`<div class="card"><div class="row"><span>Question ${qi+1} of 10</span><span>Score ${score}${streak>1?" · streak "+streak:""}</span></div>
+  <div class="meter"><div id="mt"></div></div><div class="q" style="${mode=="name"?"font-size:2rem":""}">${prompt}</div>
+  <div class="row" style="justify-content:center;margin-bottom:10px">${mode=="name"?"Which symbol belongs to this element?":"Which element is this?"}</div>
+  <div class="opts">${op.map(o=>`<button data-z="${o.z}">${mode=="name"?o.s:o.n}</button>`).join("")}</div></div>`;
+  const opts=[...document.querySelectorAll(".opts button")];
+  const done=(z)=>{clearInterval(timer);opts.forEach(b=>{b.disabled=true;if(b.dataset.z==e.z)b.classList.add("good");else if(b.dataset.z==z)b.classList.add("bad")});
+    if(z==e.z){score+=10+Math.ceil(left);streak++}else streak=0;setTimeout(()=>{qi++;ask()},1000)};
+  opts.forEach(b=>b.onclick=()=>done(b.dataset.z));
+  timer=setInterval(()=>{left-=.1;$("#mt").style.width=Math.max(left/TIME*100,0)+"%";if(left<=0)done(0)},100)}
+function end(){$("#quiz").innerHTML=`<div class="card"><h2 style="margin-top:0">Quiz finished</h2><p style="font-size:1.4rem">You scored <b>${score}</b> points.</p>
+  <p><label>Your name <input id="nm" maxlength="14" style="background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:6px 10px"></label></p>
+  <div class="ctr"><button class="btn" id="sv">Save to leaderboard</button><button class="btn ghost" id="ag">Play again</button></div></div>`;
+  $("#sv").onclick=()=>{const bd=[...getBoard(),{name:$("#nm").value.trim()||"Player",score}].sort((a,b)=>b.score-a.score).slice(0,5);
+    try{localStorage.setItem("ptboard",JSON.stringify(bd))}catch(e){}quizHome()};
+  $("#ag").onclick=quizHome}
+
+/* ---------- Flashcards ---------- */
+let deck=[],ci=0,known=0;
+function cardsInit(){deck=shuffle(E);ci=0;known=0;card()}
+function card(){const e=deck[ci];
+  $("#cards").innerHTML=`<div class="card"><div class="row"><span>Card ${ci+1} of 118</span><span>Got it: ${known}</span></div>
+  <button class="flip" id="fl" aria-label="Flip card"><div><p><span style="font:700 5rem Georgia,serif;color:var(--${e.c})">${e.s}</span><span class="lab">Tap to flip</span></p>
+  <p class="bk"><b style="font:700 1.8rem Georgia,serif">${e.n}</b><span>Atomic number ${e.z}</span><span>Mass ${e.m}</span><span class="lab">${CATS[e.c]}</span></p></div></button>
+  <div class="ctr"><button class="btn ghost" id="again">Review later</button><button class="btn" id="gotit">Got it</button><button class="btn ghost" id="shuf">Shuffle</button></div></div>`;
+  $("#fl").onclick=()=>$("#fl").classList.toggle("on");
+  const next=()=>{ci=(ci+1)%118;card()};
+  $("#gotit").onclick=()=>{known++;next()};
+  $("#again").onclick=()=>{deck.push(deck.splice(ci,1)[0]);card()};
+  $("#shuf").onclick=cardsInit}
+
+/* ---------- 3D Molecules ---------- */
+const CP={H:["#f1f5f9",.3],C:["#64748b",.5],N:["#3b82f6",.46],O:["#ef4444",.44]};
+const hh=.63,ring=(()=>{const a=[],b=[];for(let k=0;k<6;k++){const t=k*Math.PI/3;a.push(["C",1.4*Math.cos(t),1.4*Math.sin(t),0])}
+  for(let k=0;k<6;k++){const t=k*Math.PI/3;a.push(["H",2.48*Math.cos(t),2.48*Math.sin(t),0]);b.push([k,(k+1)%6,k%2?1:2],[k,k+6,1])}return{a,b}})();
+const MOL=[
+ {n:"Water",f:"H₂O",shape:"Bent",ang:"104.5°",a:[["O",0,0,0],["H",.76,.59,0],["H",-.76,.59,0]],b:[[0,1,1],[0,2,1]]},
+ {n:"Carbon dioxide",f:"CO₂",shape:"Linear",ang:"180°",a:[["C",0,0,0],["O",1.16,0,0],["O",-1.16,0,0]],b:[[0,1,2],[0,2,2]]},
+ {n:"Methane",f:"CH₄",shape:"Tetrahedral",ang:"109.5°",a:[["C",0,0,0],["H",hh,hh,hh],["H",hh,-hh,-hh],["H",-hh,hh,-hh],["H",-hh,-hh,hh]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},
+ {n:"Ammonia",f:"NH₃",shape:"Trigonal pyramidal",ang:"107°",a:[["N",0,0,0],...[0,120,240].map(d=>["H",.94*Math.cos(d*Math.PI/180),-.38,.94*Math.sin(d*Math.PI/180)])],b:[[0,1,1],[0,2,1],[0,3,1]]},
+ {n:"Oxygen",f:"O₂",shape:"Linear diatomic",ang:"Double bond",a:[["O",.6,0,0],["O",-.6,0,0]],b:[[0,1,2]]},
+ {n:"Nitrogen",f:"N₂",shape:"Linear diatomic",ang:"Triple bond",a:[["N",.55,0,0],["N",-.55,0,0]],b:[[0,1,3]]},
+ {n:"Ethene",f:"C₂H₄",shape:"Planar",ang:"About 120°",a:[["C",.67,0,0],["C",-.67,0,0],["H",1.24,.93,0],["H",1.24,-.93,0],["H",-1.24,.93,0],["H",-1.24,-.93,0]],b:[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]},
+ {n:"Benzene",f:"C₆H₆",shape:"Planar hexagonal ring",ang:"120°",big:1,a:ring.a,b:ring.b}
+];
+let mi=0,ei=7,mode3="mol",yaw=.6,pit=.35,auto=true,zoom=1,raf2,drag,moved,hits=[],t3=0,st=[0,0];
+const go=v=>document.querySelector(`nav button[data-v="${v}"]`).click();
+const STATE=e=>[1,2,7,8,9,10,17,18,36,54,86].includes(e.z)?"gas":[35,80].includes(e.z)?"liquid":e.z>=104?"unknown (synthetic)":"solid";
+const CD={alkali:"Soft, shiny and very reactive metals that react vigorously with water.",alkaline:"Reactive metals that form basic compounds, like calcium and magnesium.",transition:"Hard, dense metals that conduct well and often form coloured compounds.",post:"Soft metals with lower melting points than transition metals.",metalloid:"Elements between metals and nonmetals, important in electronics.",nonmetal:"Poor conductors that form the basis of life and many compounds.",halogen:"Highly reactive nonmetals that readily form salts.",noble:"Very stable gases that rarely react with other elements.",lanthanide:"Rare-earth metals used in magnets, lasers and phosphors.",actinide:"Heavy radioactive metals, several used in nuclear energy."};
+const USE={1:"rocket fuel and water.",2:"balloons and cooling MRI magnets.",3:"rechargeable batteries.",6:"diamond, graphite and all organic compounds.",7:"fertilisers; makes up 78% of air.",8:"breathing and combustion.",10:"neon signs.",11:"common salt (NaCl).",13:"aircraft, cans and cookware.",14:"computer chips and solar cells.",16:"sulfuric acid and matches.",17:"water purification.",19:"plant nutrients.",20:"bones, teeth and cement.",26:"steel for buildings and machines.",29:"electrical wires.",30:"galvanising iron against rust.",47:"jewellery and electronics.",79:"jewellery and electronics.",80:"old thermometers.",82:"car batteries.",92:"nuclear power."};
+function info(e,extra){const c=config(e.z),n=Math.round(e.m)-e.z;
+  $("#ci").innerHTML=`<h3 style="margin:4px 0"><span style="color:var(--${e.c})">${e.s}</span> ${e.n}</h3>
+  <p style="margin:4px 0">${CD[e.c]}${USE[e.z]?" Uses: "+USE[e.z]:""}</p>${extra?`<p style="margin:4px 0;color:var(--ac)">${extra}</p>`:""}
+  <p class="lab" style="margin:4px 0">Atomic number ${e.z}, atomic mass ${e.m}, ${CATS[e.c].toLowerCase()}, ${STATE(e)} at room temperature. It has ${e.z} protons, about ${n} neutrons and ${e.z} electrons in shells ${c.shells.join(", ")}. Configuration: ${c.html}</p>
+  <button class="btn ghost" id="otb">Open in table</button>`;
+  $("#otb").onclick=()=>{go("table");show(e)}}
+function molInfo(){const m=MOL[mi],cnt={};let mm=0;m.a.forEach(a=>{cnt[a[0]]=(cnt[a[0]]||0)+1;mm+=E.find(e=>e.s==a[0]).m});
+  $("#ci").innerHTML=`<h3 style="margin:4px 0">${m.n} <span style="color:var(--ac)">${m.f}</span></h3><p style="margin:4px 0">Shape: ${m.shape}. Bond angle: ${m.ang}. Atoms: ${m.a.length} (${Object.entries(cnt).map(([k,v])=>k+" "+v).join(", ")}). Molar mass: ${mm.toFixed(2)} g/mol.</p><p class="lab" style="margin:4px 0">Click any atom to learn about that element.</p>`}
+function molHome(){const el=mode3=="el";
+  $("#mol").innerHTML=`<div class="card" style="max-width:760px"><div class="ctr" style="margin-bottom:10px"><button class="chip" id="m1" style="--c:var(--ac)" aria-pressed="${!el}">Molecules</button><button class="chip" id="m2" style="--c:var(--ac)" aria-pressed="${el}">All 118 elements</button></div>
+  <div class="bar ctr" id="mb"></div>
+  <canvas id="mc" width="640" height="420" style="width:100%;height:auto;aspect-ratio:640/420;background:#fff;border-radius:10px;touch-action:none;cursor:grab" role="img" aria-label="3D model, drag to rotate"></canvas>
+  <div class="ctr" style="margin:10px 0"><button class="btn ghost" id="ar"></button><button class="btn ghost" id="zo">Zoom out</button><button class="btn ghost" id="zi">Zoom in</button></div>
+  <div id="ci" aria-live="polite"></div><p class="lab" style="margin-bottom:0">Drag to rotate, scroll to zoom, click ${el?"the nucleus or an electron":"an atom"} for information.${el?" Orange is the nucleus, blue are electrons.":" H is white, C grey, N blue, O red."}</p></div>`;
+  $("#m1").onclick=()=>{mode3="mol";molHome()};$("#m2").onclick=()=>{mode3="el";molHome()};
+  if(el){$("#mb").innerHTML=`<button class="btn ghost" id="ep">Previous</button><select id="es" aria-label="Choose element" style="background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px">${E.map((e,i)=>`<option value="${i}" ${i==ei?"selected":""}>${e.z} ${e.n} (${e.s})</option>`).join("")}</select><button class="btn ghost" id="en">Next</button>`;
+    $("#es").onchange=()=>{ei=+$("#es").value;molHome()};$("#ep").onclick=()=>{ei=(ei+117)%118;molHome()};$("#en").onclick=()=>{ei=(ei+1)%118;molHome()};info(E[ei])}
+  else{MOL.forEach((m,i)=>{const b=document.createElement("button");b.className="chip";b.style.setProperty("--c","var(--ac)");b.textContent=m.f+" "+m.n;b.setAttribute("aria-pressed",i==mi);b.onclick=()=>{mi=i;zoom=1;molHome()};$("#mb").append(b)});molInfo()}
+  const ar=$("#ar");ar.textContent=auto?"Pause rotation":"Start rotation";ar.onclick=()=>{auto=!auto;ar.textContent=auto?"Pause rotation":"Start rotation"};
+  $("#zi").onclick=()=>zoom=Math.min(zoom*1.2,2.5);$("#zo").onclick=()=>zoom=Math.max(zoom/1.2,.5);
+  const cv=$("#mc");
+  cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];st=[e.clientX,e.clientY];moved=false;cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing"};
+  cv.onpointermove=e=>{if(!drag)return;if(Math.hypot(e.clientX-st[0],e.clientY-st[1])>5)moved=true;yaw+=(e.clientX-drag[0])*.01;pit=Math.max(-1.4,Math.min(1.4,pit+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]};
+  cv.onpointercancel=()=>{drag=null};
+  cv.onpointerup=e=>{drag=null;cv.style.cursor="grab";if(moved)return;const R=cv.getBoundingClientRect(),k=cv.width/R.width,px=(e.clientX-R.left)*k,py=(e.clientY-R.top)*k;
+    pickHit(hits.filter(h=>Math.hypot(h.x-px,h.y-py)<=h.r).sort((a,b)=>a.z-b.z)[0])};
+  cv.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.5,Math.min(2.5,zoom*(e.deltaY<0?1.1:.9)))},{passive:false});
+  cancelAnimationFrame(raf2);loop()}
+function pickHit(h){
+  if(mode3=="mol"){const m=MOL[mi];if(!h)return molInfo();const deg=m.b.filter(b=>b[0]==h.i||b[1]==h.i).length;
+    info(E.find(e=>e.s==m.a[h.i][0]),`In ${m.f} this atom is bonded to ${deg} other atom${deg>1?"s":""}.`)}
+  else{const e=E[ei],n=Math.round(e.m)-e.z;
+    if(h&&h.k=="n")info(e,`Nucleus: ${e.z} protons and about ${n} neutrons, mass number ${Math.round(e.m)}.`);
+    else if(h)info(e,`This electron is in shell ${h.i+1}, which holds ${h.n} electron${h.n>1?"s":""}.`);else info(e)}}
+function loop(){if(!$("#mc"))return;if(auto&&!drag&&!matchMedia("(prefers-reduced-motion:reduce)").matches){yaw+=.006;t3+=.02}draw();raf2=requestAnimationFrame(loop)}
+function sphere(x,p,col,lab){x.fillStyle=col;x.beginPath();x.arc(p.sx,p.sy,p.r,0,7);x.fill();
+  const g=x.createRadialGradient(p.sx-p.r*.35,p.sy-p.r*.35,p.r*.1,p.sx,p.sy,p.r);
+  g.addColorStop(0,"rgba(255,255,255,.75)");g.addColorStop(.35,"rgba(255,255,255,0)");g.addColorStop(1,"rgba(0,0,0,.5)");
+  x.fillStyle=g;x.beginPath();x.arc(p.sx,p.sy,p.r,0,7);x.fill();
+  if(lab&&p.r>11){x.fillStyle=col=="#f1f5f9"?"#1e293b":"#fff";x.font=`bold ${p.r*.8}px sans-serif`;x.textAlign="center";x.textBaseline="middle";x.fillText(lab,p.sx,p.sy+1)}}
+function draw(){
+  const cv=$("#mc"),x=cv.getContext("2d"),W=cv.width,Hh=cv.height;x.clearRect(0,0,W,Hh);hits=[];
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
+  const pr=(X,Y,Z,u)=>{const x1=X*cy+Z*sy,z1=-X*sy+Z*cy,y1=Y*cp-z1*sp,z2=Y*sp+z1*cp,f=8/(8+z2);return{sx:W/2+x1*u*f,sy:Hh/2-y1*u*f,z:z2,f}};
+  if(mode3=="mol"){const m=MOL[mi],u=Math.min(W,Hh)/(m.big?7:5)*zoom;
+    const P=m.a.map(([s,X,Y,Z],i)=>{const p=pr(X,Y,Z,u);p.s=s;p.i=i;p.r=CP[s][1]*u*p.f;p.c=CP[s][0];return p});
+    const items=[...m.b.map(b=>({t:"b",b,z:(P[b[0]].z+P[b[1]].z)/2})),...P.map(p=>({t:"a",p,z:p.z}))].sort((a,b)=>b.z-a.z);
+    for(const it of items){
+      if(it.t=="b"){const[i,j,o]=it.b,A=P[i],B=P[j],dx=B.sx-A.sx,dy=B.sy-A.sy,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,f=(A.f+B.f)/2,gap=.14*u*f;
+        x.strokeStyle=(dk()?"#b6c0e0":"#7d8cb5");x.lineCap="round";x.lineWidth=Math.max(.06*u*f/(o>1?1.6:1),2);
+        (o==1?[0]:o==2?[-.5,.5]:[-1,0,1]).forEach(k=>{x.beginPath();x.moveTo(A.sx+nx*k*gap,A.sy+ny*k*gap);x.lineTo(B.sx+nx*k*gap,B.sy+ny*k*gap);x.stroke()})}
+      else{sphere(x,it.p,it.p.c,it.p.s);hits.push({x:it.p.sx,y:it.p.sy,r:Math.max(it.p.r,10),z:it.p.z,k:"a",i:it.p.i})}}}
+  else{const e=E[ei],sh=config(e.z).shells,u=Hh/(2*(1+(sh.length-1)*.55+.5))*zoom*.95,items=[];
+    sh.forEach((n,i)=>{const r=1+i*.55,tx=i*.8,ty=i*1.3;
+      const rp=th=>{const X=r*Math.cos(th),Z=r*Math.sin(th),y1=-Z*Math.sin(tx),z1=Z*Math.cos(tx);return[X*Math.cos(ty)+z1*Math.sin(ty),y1,-X*Math.sin(ty)+z1*Math.cos(ty)]};
+      x.strokeStyle=(dk()?"rgba(160,185,240,.4)":"rgba(60,90,150,.45)");x.lineWidth=1;x.beginPath();
+      for(let k=0;k<=72;k++){const q=rp(k*Math.PI/36),p=pr(q[0],q[1],q[2],u);k?x.lineTo(p.sx,p.sy):x.moveTo(p.sx,p.sy)}x.stroke();
+      for(let k=0;k<n;k++){const q=rp(t3/Math.pow(i+1,.7)+k*6.2832/n),p=pr(q[0],q[1],q[2],u);p.r=.11*u*p.f;items.push({t:"e",p,z:p.z,i,n})}});
+    const np=pr(0,0,0,u);np.r=(.3+Math.cbrt(e.z)*.07)*u*np.f;items.push({t:"n",p:np,z:np.z});
+    items.sort((a,b)=>b.z-a.z).forEach(it=>{sphere(x,it.p,it.t=="n"?"#f59e0b":"#38bdf8",it.t=="n"?e.z:"");hits.push({x:it.p.sx,y:it.p.sy,r:Math.max(it.p.r,9),z:it.p.z,k:it.t,i:it.i,n:it.n})})}}
+
+/* ---------- Landing screen and interactivity ---------- */
+const hero=$("#hero"),appEls=document.querySelectorAll("header,main");appEls.forEach(a=>a.inert=true);
+["H","He","C","N","O","Na","Fe","Au","Cl","Ca","Si","Ne","Cu","Ag","K","Zn","Li","S","Al","Hg"].forEach((s,i)=>{
+  const e=E.find(x=>x.s==s),b=document.createElement("span"),z=46+Math.random()*38;b.className="bub";b.textContent=s;b.dataset.k=(.3+Math.random()*1.2).toFixed(2);
+  b.style.cssText=`left:${i%2?3+Math.random()*20:76+Math.random()*18}%;top:${4+(i*47)%86}%;width:${z}px;height:${z}px;--c:var(--${e.c});--d:${3+Math.random()*3}s;animation-delay:-${Math.random()*3}s`;
+  b.title=e.n;hero.prepend(b)});
+hero.onpointermove=e=>{const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;
+  hero.querySelectorAll(".bub").forEach(b=>b.style.transform=`translate(${dx*b.dataset.k*70}px,${dy*b.dataset.k*70}px)`);
+  const a=$(".atom3d");a.style.setProperty("--ay",dx*50+"deg");a.style.setProperty("--ax",-dy*40+"deg")};
+$("#start").onclick=()=>{hero.classList.add("out");appEls.forEach(a=>a.inert=false);setTimeout(()=>hero.remove(),800)};
+$("#start").focus();
+grid.addEventListener("pointermove",e=>{const t=e.target.closest(".t");if(!t||e.pointerType!="mouse")return;const r=t.getBoundingClientRect();
+  t.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*26+"deg");t.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*26+"deg")});
+grid.addEventListener("pointerout",e=>{const t=e.target.closest(".t");if(t){t.style.removeProperty("--rx");t.style.removeProperty("--ry")}});
+const oldShow=show;show=e=>{oldShow(e);const s=$("#side");s.classList.remove("pop");void s.offsetWidth;s.classList.add("pop")};
+
+/* ---------- Theme toggle ---------- */
+function dk(){return document.documentElement.dataset.theme=="dark"}
+function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll(".themebtn").forEach(b=>b.textContent=t=="dark"?"Light mode":"Dark mode");try{localStorage.setItem("pttheme",t)}catch(e){}}
+setTheme(dk()?"dark":"light");
+document.querySelectorAll(".themebtn").forEach(b=>b.onclick=()=>setTheme(dk()?"light":"dark"));
