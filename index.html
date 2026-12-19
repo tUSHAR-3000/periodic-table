@@ -1,42 +1,116 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interactive Periodic Table</title>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("pttheme")||"light"}catch(e){}</script>
+<title>The Interactive Periodic Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="hero" role="dialog" aria-label="Welcome">
-  <button class="themebtn" style="position:absolute;top:16px;right:16px;z-index:3" aria-label="Switch colour theme"></button>
-  <div class="hc">
-    <div class="scene"><div class="atom3d"><div class="spin"><div class="nuc"></div>
-      <div class="orb o1"><i style="--s:3s"><b></b></i></div><div class="orb o2"><i style="--s:4.2s"><b></b></i></div><div class="orb o3"><i style="--s:5.5s"><b></b></i></div></div></div></div>
-    <p class="hs" style="margin-bottom:6px">AKTU Innovation and Thinking Lab</p>
-    <h2 class="ht">Interactive Periodic Table</h2>
-    <p class="hs">Explore all 118 elements, watch their atoms come alive, and test your chemistry knowledge.</p>
-    <div class="pills"><span>118 elements</span><span>3D atoms and molecules</span><span>Quiz and flashcards</span></div>
-    <button class="go" id="start">Start exploring</button>
-  </div>
-</div>
-<header>
-  <div><h1>Interactive Periodic Table</h1><div class="lab">AKTU Innovation and Thinking Lab</div></div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><nav role="tablist"><button role="tab" data-v="table" aria-selected="true">Table</button><button role="tab" data-v="quiz" aria-selected="false">Quiz</button><button role="tab" data-v="cards" aria-selected="false">Flashcards</button><button role="tab" data-v="mol" aria-selected="false">3D View</button></nav><button class="themebtn" aria-label="Switch colour theme"></button></div>
-</header>
-<main>
-<section id="table">
-  <div class="daily" id="daily"></div>
-  <div class="bar"><input id="q" type="search" placeholder="Search by name, symbol or number" aria-label="Search elements"><div id="chips" class="bar" style="margin:0"></div></div>
-  <div class="wrap">
-    <div class="scroll"><div id="grid"></div></div>
-    <aside class="side" id="side" aria-live="polite"></aside>
+<div id="bg" aria-hidden="true"></div>
+
+<button id="themeBtn" class="theme" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode">
+  <span class="knob"></span>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
+
+<section id="landing" class="screen active">
+  <h1>THE INTERACTIVE<br>PERIODIC TABLE</h1>
+  <p>Explore the Building Blocks of the Universe.</p>
+  <button class="btn3d" id="startBtn">START EXPLORING</button>
+</section>
+
+<section id="intro" class="screen">
+  <div class="glass card">
+    <h2>Welcome, Explorer!</h2>
+    <p>Let's begin your journey through the world of chemistry.</p>
+    <input id="nameInput" type="text" maxlength="24" placeholder="Enter Your Name" autocomplete="given-name" aria-label="Your name">
+    <button class="btn3d" id="nameBtn">LET'S EXPLORE</button>
+    <p id="nameErr" class="err" role="alert"></p>
   </div>
 </section>
-<section id="quiz" hidden></section>
-<section id="cards" hidden></section>
-<section id="mol" hidden></section>
-</main>
+
+<section id="dashboard" class="screen">
+  <header class="topbar glass">
+    <h2 id="greeting">Welcome!</h2>
+    <button id="menuBtn" class="chip menu" aria-expanded="false" aria-controls="topLinks" aria-label="Open menu">☰</button>
+    <div id="topLinks" class="toplinks">
+      <button id="hubBtn" class="chip hot">🎓 Learning Hub</button>
+      <button id="labBtn" class="chip hot">🔬 Science Lab</button>
+      <button id="cmpBtn" class="chip hot">⚖️ Compare</button>
+      <button id="cfgBtn" class="chip hot">🧲 Configuration</button>
+      <button id="rotBtn" class="chip" aria-pressed="true">3D rotate: on</button>
+      <button id="flipBtn" class="chip">Flip</button>
+      <button id="viewBtn" class="chip">Reset view</button>
+    </div>
+  </header>
+  <div id="eotdStrip" class="eotd-strip glass"></div>
+
+  <div class="searchbox glass">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="search" type="text" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list" placeholder="Search by name, symbol or atomic number…" autocomplete="off" spellcheck="false" aria-label="Search elements">
+    <button id="clearSearch" class="clear" aria-label="Clear search" hidden>✕</button>
+    <ul id="sugg" role="listbox" aria-label="Suggestions" hidden></ul>
+  </div>
+  <p id="searchMsg" class="count" role="status" aria-live="polite"></p>
+
+  <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+
+  <div id="labbar" class="labbar glass"></div>
+
+  <p class="count scrollhint" aria-hidden="true">↔ Swipe sideways to see all 18 groups</p>
+  <div class="tablewrap"><div id="table" role="grid" aria-label="Periodic table"></div></div>
+  <p id="count" class="count"></p>
+  <p class="count" id="rotHint">Drag the table to rotate it in 3D · double-click the background to reset</p>
+</section>
+
+<section id="hub" class="screen lscreen"><div class="lbody" id="hubBody"></div></section>
+<section id="flash" class="screen lscreen"><div class="lbody" id="flashBody"></div></section>
+<section id="quiz" class="screen lscreen"><div class="lbody" id="quizBody"></div></section>
+<section id="board" class="screen lscreen"><div class="lbody" id="boardBody"></div></section>
+<section id="favs" class="screen lscreen"><div class="lbody" id="favsBody"></div></section>
+<section id="eotd" class="screen lscreen"><div class="lbody" id="eotdBody"></div></section>
+<section id="lab" class="screen lscreen"><div class="lbody" id="labBody"></div></section>
+<section id="cmp" class="screen lscreen"><div class="lbody" id="cmpBody"></div></section>
+<section id="cfg" class="screen lscreen"><div class="lbody" id="cfgBody"></div></section>
+
+<div id="cmpBar" class="cmpbar glass" hidden></div>
+
+<div id="modal" class="modal" hidden>
+  <div class="glass panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button id="closeBtn" class="closebtn" aria-label="Close element panel"><span aria-hidden="true">✕</span> Close</button>
+    <div id="mHead"></div>
+    <div class="panelgrid">
+      <div id="mLeft"></div>
+      <div class="atomcol">
+        <section class="sec">
+          <h3>Atomic Structure</h3>
+          <div id="atom3d" aria-label="3D Bohr atom model. Drag to rotate, scroll to zoom."></div>
+          <p class="hint">Drag to rotate · scroll to zoom</p>
+          <div id="legendAtom"><span class="dot p"></span>Protons <span class="dot n"></span>Neutrons <span class="dot e"></span>Electrons</div>
+          <div id="mStruct"></div>
+        </section>
+        <section class="sec">
+          <h3>Electron Configuration</h3>
+          <div id="mConfig"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav id="bnav" class="bnav" aria-label="Main navigation">
+  <button data-go="dashboard"><span aria-hidden="true">🧪</span>Table</button>
+  <button data-go="lab"><span aria-hidden="true">🔬</span>Lab</button>
+  <button data-go="cmp"><span aria-hidden="true">⚖️</span>Compare</button>
+  <button data-go="cfg"><span aria-hidden="true">🧲</span>Config</button>
+  <button data-go="hub"><span aria-hidden="true">🎓</span>Learn</button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
