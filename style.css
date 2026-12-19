@@ -308,7 +308,7 @@ body{background-attachment:fixed;background-repeat:no-repeat;background-size:100
 .labbar .seg{margin:0}
 .lrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px}
 .lrow label{display:flex;gap:8px;align-items:center;color:var(--muted)}
-.lgwrap{flex:1 1 340px}
+.lgwrap{flex:1 1 260px;min-width:0}
 .gbar{height:14px;border-radius:99px;background:linear-gradient(90deg,#2563eb,#06b6d4,#facc15,#fb923c,#ef4444)}
 .ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:4px}
 .sw2{display:inline-flex;align-items:center;gap:6px;font-size:.85rem}
@@ -510,3 +510,10 @@ body:has(#modal:not([hidden])){overflow:hidden}
   .panel2 dl{grid-template-columns:1fr;gap:2px}
   .panel2 dt{margin-top:8px}
 }
+.labbar{min-width:0}
+.lrow>*{min-width:0}
+.lrow select{max-width:100%}
+.lrow label{flex-wrap:wrap;max-width:100%}
+#heatSel{max-width:100%}
+.labbar{grid-template-columns:minmax(0,1fr)}
+.labbar>*{min-width:0}
